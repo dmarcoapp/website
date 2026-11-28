@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install DMARCo</title>
+<meta name="description" content="Install DMARCo on your own server with one command, point your DMARC records at it, and keep it up to date.">
+<meta name="theme-color" content="#0f0f0f">
+<link rel="icon" href="../assets/img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16x16.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+<nav class="site-nav" aria-label="Main">
+<div class="nav-left">
+<a class="brand" href="../"><img src="../assets/img/logo.svg" alt="" width="32" height="32"><span>DMARCo</span></a>
+<ul class="nav-links">
+<li><a href="../#how">How it works</a></li>
+<li><a href="../#features">Features</a></li>
+<li><a href="../#privacy">Privacy</a></li>
+<li><a href="../#faq">FAQ</a></li>
+</ul>
+</div>
+<div class="nav-right">
+<a class="star" href="https://github.com/dmarcoapp/dmarcoapp" aria-label="Star DMARCo on GitHub">
+<span class="star-label">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f08a3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+<span class="star-text">Star</span>
+</span>
+<span class="star-count" data-stars hidden></span>
+</a>
+<span class="btn btn-current" aria-current="page">Install guide</span>
+</div>
+</nav>
+</header>
+
+<main id="main" class="guide">
+
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<a href="#requirements">1. Requirements</a>
+<a href="#run">2. Run the installer</a>
+<a href="#dns">3. Point the dashboard's domain</a>
+<a href="#dmarc">4. Publish the DMARC record</a>
+<a href="#settings">5. Platform settings</a>
+<a href="#upgrade">Upgrading</a>
+</nav>
+
+<article class="prose">
+
+<div class="intro">
+<p class="eyebrow">Install guide</p>
+<h1>Install DMARCo on your own server.</h1>
+<p>One command sets up the whole stack in a couple of minutes.</p>
+</div>
+
+<section id="requirements">
+<h2>1. Requirements</h2>
+<ul class="req">
+<li><strong>A Linux server</strong>With Docker and Docker Compose v2, on x86-64 or ARM64.</li>
+<li><strong>Modest hardware</strong>A small server is enough for a handful of domains.</li>
+<li><strong>A way in from the internet</strong>A public IPv4 address with ports 80 and 443 reaching the server, or a <a href="#tunnel">Cloudflare Tunnel</a> for a homelab.</li>
+<li><strong>A domain</strong>One you can add DNS records to.</li>
+<li><strong>A report mailbox</strong>Reachable over IMAP. Uploads through the API need none.</li>
+<li class="optional"><strong>Optional: an SMTP account</strong>Only for the notification emails. Any provider works.</li>
+</ul>
+</section>
+
+<section id="run">
+<h2>2. Run the installer</h2>
+<div class="command">
+<span class="prompt" aria-hidden="true">$</span>
+<code id="install-command">bash -c "$(curl -fsSL https://raw.githubusercontent.com/dmarcoapp/dmarcoapp/main/install.sh)"</code>
+<button type="button" data-copy="install-command" aria-label="Copy the install command">Copy</button>
+</div>
+<p>It asks a few questions, such as your domain and how reports should come in, checks that it can reach your mailbox, and sets up everything else, your account included.</p>
+<p class="small">Prefer to read before you run? The script is <a href="https://github.com/dmarcoapp/dmarcoapp/blob/main/install.sh">install.sh</a>, and <a href="https://github.com/dmarcoapp/dmarcoapp#manual-install">the README</a> has the manual route.</p>
+</section>
+
+<section id="dns">
+<h2>3. Point the dashboard's domain</h2>
+<p>The dashboard needs one record. The HTTPS certificate is set up automatically.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">Type</th><th scope="col">Name</th><th scope="col">Value</th></tr></thead>
+<tbody><tr><td class="mono">A</td><td class="mono">dmarc.example.com</td><td class="muted">your server's IPv4 address</td></tr></tbody>
+</table>
+</div>
+<div id="tunnel" class="box">
+<p class="title">Running it at home, behind a Cloudflare Tunnel?</p>
+<p>That works too, and so does any other proxy that already handles HTTPS. You then need no A record and no open ports. <a href="https://github.com/dmarcoapp/dmarcoapp#behind-a-proxy-or-a-tunnel">The README shows the setup.</a></p>
+</div>
+</section>
+
+<section id="dmarc">
+<h2>4. Publish the DMARC record</h2>
+<p>Put the address of your report mailbox in each domain's DMARC record. Add the domain in the dashboard and it shows this record with the right addresses filled in.</p>
+<pre class="code">_dmarc.example.com.  TXT  "v=DMARC1; p=none; rua=mailto:dmarc@example.com"</pre>
+<div class="box warm">
+<p class="title">Watching a domain the mailbox is not on?</p>
+<p>With reports going to <code>dmarc@example.com</code>, watching <code>example.net</code> needs this record on <code>example.com</code>. Without it, every large provider quietly stops sending reports for <code>example.net</code>.</p>
+<pre class="code">example.net._report._dmarc.example.com.  TXT  "v=DMARC1"</pre>
+<p>Add one such record for each domain. Or cover every domain at once with a wildcard:</p>
+<pre class="code">*._report._dmarc.example.com.  TXT  "v=DMARC1"</pre>
+<p class="note">The wildcard also lets strangers aim their reports at your mailbox. That costs a little wasted processing and nothing else.</p>
+</div>
+<p>Providers send reports once every 24 hours, so the first numbers appear a day or two after the record goes live.</p>
+</section>
+
+<section id="settings">
+<h2>5. Platform settings</h2>
+<p>Everything else, such as outgoing email, report retention, and more mailboxes, is set in the dashboard, in Platform settings.</p>
+</section>
+
+<section id="upgrade" class="upgrade">
+<h2>Upgrading</h2>
+<p>Run the same installer from GitHub inside your install directory, in upgrade mode. It always uses the latest version and reuses the settings your install already has, so it asks only when a release needs something new.</p>
+<div class="code-wrap">
+<pre class="code" id="upgrade-command">cd dmarco
+DMARCO_UPGRADE=1 bash -c "$(curl -fsSL https://raw.githubusercontent.com/dmarcoapp/dmarcoapp/main/install.sh)"</pre>
+<button type="button" data-copy="upgrade-command" aria-label="Copy the upgrade commands">Copy</button>
+</div>
+<div class="box warm note-box" role="note">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f08a3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto; margin-top: 2px"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+<div>
+<p class="title">Upgrade one release at a time</p>
+<p>There is no stable 1.0 yet, so any release can bring breaking changes. The upgrade tries to handle them for you, but carrying an install across several releases at once is best effort. Go through them in order, 0.6 to 0.7 to 0.8, and do not skip one: the easiest way is to upgrade soon after each release comes out. This gets a firmer plan for 1.0.</p>
+</div>
+</div>
+</section>
+
+</article>
+</main>
+
+<footer class="site-footer">
+<div class="footer-inner">
+<a class="footer-brand" href="../">
+<span class="row"><img src="../assets/img/logo.svg" alt="" width="28" height="28">DMARCo</span>
+<span class="motto">Self-hosted DMARC report aggregation</span>
+</a>
+<div class="footer-help">
+<span>Stuck? <a href="https://github.com/dmarcoapp/dmarcoapp/issues/new/choose">Open an issue</a>, whichever part it comes from.</span>
+<ul class="footer-links" aria-label="Project documents">
+<li><a href="https://github.com/dmarcoapp/dmarcoapp/blob/main/README.md">README</a></li>
+<li><a href="https://github.com/dmarcoapp/dmarcoapp/blob/main/CONTRIBUTING.md">Contributing</a></li>
+<li><a href="https://github.com/dmarcoapp/dmarcoapp/blob/main/SECURITY.md">Security policy</a></li>
+<li><a href="https://github.com/dmarcoapp/dmarcoapp/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a></li>
+<li><a href="https://github.com/dmarcoapp/dmarcoapp/blob/main/LICENSE">Apache-2.0 license</a></li>
+</ul>
+</div>
+</div>
+</footer>
+</body>
+</html>
