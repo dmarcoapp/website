@@ -33,9 +33,7 @@ Then open <http://localhost:8000>.
 
 ## Deploying
 
-Every push to `main` deploys the site. The workflow also runs once a day, to
-write the main repository's star count into the GitHub button, which shows no
-number while there are no stars.
+Every push to `main` deploys the site, and the workflow can also be run by hand.
 
 The repository's Pages source has to be set to GitHub Actions, and the custom
 domain to `dmarco.app`, both under Settings, Pages.

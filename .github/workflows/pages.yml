@@ -3,9 +3,6 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
-  # Once a day, so the star count on the GitHub button stays current.
-  schedule:
-    - cron: '17 4 * * *'
   workflow_dispatch:
 
 permissions:
@@ -22,24 +19,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      # The count is written into the pages here, so visitors' browsers never
-      # ask GitHub for it. With no stars yet, or if the lookup fails, the
-      # button simply shows no number.
-      - name: Fill in the star count
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          stars="$(gh api repos/dmarcoapp/dmarcoapp --jq .stargazers_count 2>/dev/null || echo 0)"
-          case "$stars" in
-            '' | *[!0-9]*) stars=0 ;;
-          esac
-          if [ "$stars" -gt 0 ]; then
-            label="$(printf "%'d" "$stars" 2>/dev/null || echo "$stars")"
-            find site -name '*.html' -exec \
-              sed -i "s|<span class=\"star-count\" data-stars hidden></span>|<span class=\"star-count\" data-stars>${label}</span>|" {} +
-          fi
-          echo "Stars: ${stars}"
 
       - uses: actions/configure-pages@v5
 
