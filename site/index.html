@@ -52,7 +52,7 @@
 <section class="hero-inner">
 <p class="eyebrow">Self-hosted DMARC report aggregation</p>
 <h1>Find out who is sending email as you.</h1>
-<p class="hero-text">Mailbox providers send DMARC reports as XML attachments. DMARCo reads them and turns them into something you can actually read. On your own server.</p>
+<p class="hero-text">Mailbox providers send DMARC reports as XML attachments. DMARCo turns them into something you can read, on your own server.</p>
 <div class="hero-install">
 <div class="command">
 <span class="prompt" aria-hidden="true">$</span>
@@ -89,7 +89,7 @@
 <div class="wrap section">
 <div class="section-head">
 <p class="eyebrow">How it works</p>
-<h2>Only three steps.</h2>
+<h2>Three steps.</h2>
 </div>
 <ol class="cards steps">
 <li class="card"><span class="num">1</span><h3>Add a DMARC record</h3><p>It tells mail providers where to send their reports about the domain.</p></li>
@@ -108,12 +108,12 @@
 <li class="card">
 <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f08a3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg>
 <h3>A dashboard with trends</h3>
-<p>Aggregate, TLS, and failure reports in sections of their own, with trends, pass rates, and the mail that failed DMARC but was still delivered.</p>
+<p>Aggregate, TLS, and failure reports, with trends, pass rates, and failed mail that was still delivered.</p>
 </li>
 <li class="card">
 <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f08a3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
 <h3>Who sends, and from where</h3>
-<p>Top senders, top failing sources, reporting organizations, source countries, and IP addresses.</p>
+<p>Top sending IP addresses, top failing sources, reporting organizations, and source countries.</p>
 </li>
 <li class="card">
 <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f08a3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
@@ -123,22 +123,22 @@
 <li class="card">
 <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f08a3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m10 13-2 2 2 2"/><path d="m14 17 2-2-2-2"/></svg>
 <h3>Every report, down to the XML</h3>
-<p>Browse reports with filtering and sorting, open the record details, see the raw XML, and export what you filtered as CSV or JSON.</p>
+<p>Filter and sort reports, open the records and the raw XML, and export to CSV or JSON.</p>
 </li>
 <li class="card">
 <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f08a3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
 <h3>TLS and failure reports too</h3>
-<p>SMTP TLS reports show whether other servers reach yours over TLS, and why not. Failure reports show single messages that failed DMARC, from the providers that send them.</p>
+<p>SMTP TLS reports show whether other servers reach yours over TLS, and why not. Failure reports show single messages that failed DMARC.</p>
 </li>
 <li class="card">
 <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f08a3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
 <h3>As many mailboxes as you like</h3>
-<p>Reports are read from every mailbox you add and processed in the background.</p>
+<p>Reports come in from every mailbox you add, or through the API.</p>
 </li>
 <li class="card">
 <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f08a3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
 <h3>Word when it matters</h3>
-<p>A weekly overview, and a heads-up when a mailbox or a domain stops working, by email, ntfy, Discord, or a webhook. Every notification also stays on the dashboard.</p>
+<p>A weekly overview, and alerts when a mailbox cannot be read or a domain disappears from DNS. You see them on the dashboard, and can get them by email, ntfy, Discord, or webhook too.</p>
 </li>
 <li class="card">
 <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f08a3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
@@ -147,7 +147,7 @@
 </li>
 </ul>
 <ul class="chips">
-<li>A blocklist for reporters you do not care about</li>
+<li>A blocklist for unwanted reporters</li>
 <li>Two-factor sign-in with any authenticator app</li>
 <li>Automatic deletion past the retention window</li>
 <li>Automatic HTTPS</li>
@@ -160,7 +160,7 @@
 <div class="section-head">
 <p class="eyebrow">Privacy</p>
 <h2>Your reports stay on your server.</h2>
-<p class="lead">DMARC reports list every server that sends mail as you. DMARCo runs on your own machine, and no third-party service receives your reports.</p>
+<p class="lead">DMARC reports list every server that sends mail as you. They stay on your machine, and no third party receives them.</p>
 </div>
 <ul class="facts">
 <li><strong>One account</strong><span>Nobody else can sign up. Locked out? You get back in from the server, no email needed.</span></li>
@@ -178,7 +178,7 @@
 </div>
 <ul class="cards">
 <li class="card"><code>p=none</code><p>Only asks for reports. The first numbers appear a day or two after the record goes live.</p></li>
-<li class="card mid"><code>p=quarantine</code><p>Once you know every sender and the legitimate ones pass aligned SPF or DKIM, failing mail goes to spam.</p></li>
+<li class="card mid"><code>p=quarantine</code><p>Once every legitimate sender passes aligned SPF or DKIM, failing mail goes to spam.</p></li>
 <li class="card end"><code>p=reject</code><p>Mail that fails is refused. The reports keep coming, so you still see who tries.</p></li>
 </ul>
 </section>
@@ -188,7 +188,7 @@
 <div class="section-head">
 <p class="eyebrow">Install</p>
 <h2>One command, a couple of minutes.</h2>
-<p class="lead">The installer asks a few questions, checks that it can reach your mailbox, and sets up everything else, your account included.</p>
+<p class="lead">The installer asks a few questions, checks your mailbox, and sets up the rest, your account included.</p>
 <div class="actions">
 <a class="btn btn-primary btn-lg" href="install/">Read the install guide</a>
 <a class="btn btn-outline btn-lg" href="https://github.com/dmarcoapp/dmarcoapp">View on GitHub</a>
@@ -211,15 +211,15 @@
 <h2>Questions</h2>
 <details>
 <summary>Does DMARCo change how my mail is delivered?</summary>
-<p>No, DMARCo only reads the reports. What decides delivery is the policy in your DMARC record. With <code>p=none</code>, providers deliver your mail as before and only send reports. With <code>p=quarantine</code> or <code>p=reject</code>, mail that fails goes to spam or is refused. You choose when to make that move, in DNS, and the reports show you when it is safe.</p>
+<p>No, DMARCo only reads the reports. Delivery depends on your DMARC policy: <code>p=none</code> changes nothing, while <code>p=quarantine</code> or <code>p=reject</code> sends failing mail to spam or refuses it. You decide when to move, and the reports show when it is safe.</p>
 </details>
 <details>
 <summary>Do I need an SMTP server?</summary>
-<p>No. Outgoing email only powers the optional notification emails. Every notification also shows on the dashboard, and ntfy, Discord, and webhooks work without it. Signing in, resetting a password, and two-factor authentication all work without it too.</p>
+<p>No. It is only needed for notification emails. Everything else, including sign-in, password resets, and two-factor authentication, works without it.</p>
 </details>
 <details>
 <summary>Can I run it at home?</summary>
-<p>Yes. Without a public IP address, put a Cloudflare Tunnel in front of it, or any proxy that already handles HTTPS. <a href="install/#tunnel">The install guide</a> shows how to set it up.</p>
+<p>Yes, behind a Cloudflare Tunnel or any proxy that handles HTTPS. <a href="install/#tunnel">The install guide</a> shows how to set it up.</p>
 </details>
 <details>
 <summary>Which mailbox should the reports go to?</summary>
@@ -227,7 +227,9 @@
 </details>
 <details>
 <summary>Can one mailbox collect reports for several domains?</summary>
-<p>Yes. Domains under the same registered domain need nothing extra. For any other domain, the mailbox's domain publishes a short <code>_report._dmarc</code> record that agrees to receive its reports. <a href="install/#dmarc">The install guide</a> shows it.</p>
+<p>Yes. For any domain other than the mailbox's own, the mailbox's domain publishes a short <code>_report._dmarc</code> record.
+
+ <a href="install/#dmarc">The install guide</a> shows it.</p>
 </details>
 <details>
 <summary>What does it cost?</summary>
@@ -235,7 +237,8 @@
 </details>
 <details>
 <summary>Something went wrong. Where do I report it?</summary>
-<p>Whatever goes wrong, whichever component it comes from, <a href="https://github.com/dmarcoapp/dmarcoapp/issues/new/choose">open an issue</a> in the main repository. Security issues follow <a href="https://github.com/dmarcoapp/dmarcoapp/blob/main/SECURITY.md">the security policy</a> instead.</p>
+<p><a href="https://github.com/dmarcoapp/dmarcoapp/issues/new/choose">Open an issue</a> in the main repository, whichever part it concerns.
+ Security issues follow <a href="https://github.com/dmarcoapp/dmarcoapp/blob/main/SECURITY.md">the security policy</a> instead.</p>
 </details>
 </section>
 
@@ -259,7 +262,7 @@
 <span class="motto">Self-hosted DMARC report aggregation</span>
 </a>
 <div class="footer-help">
-<span>Stuck? <a href="https://github.com/dmarcoapp/dmarcoapp/issues/new/choose">Open an issue</a>, whichever part it comes from.</span>
+<span>Stuck? <a href="https://github.com/dmarcoapp/dmarcoapp/issues/new/choose">Open an issue</a>.</span>
 <ul class="footer-links" aria-label="Project documents">
 <li><a href="https://github.com/dmarcoapp/dmarcoapp/blob/main/README.md">README</a></li>
 <li><a href="https://github.com/dmarcoapp/dmarcoapp/blob/main/CONTRIBUTING.md">Contributing</a></li>

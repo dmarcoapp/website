@@ -77,7 +77,7 @@
 <code id="install-command">bash -c "$(curl -fsSL https://raw.githubusercontent.com/dmarcoapp/dmarcoapp/main/install.sh)"</code>
 <button type="button" data-copy="install-command" aria-label="Copy the install command">Copy</button>
 </div>
-<p>It asks a few questions, such as your domain and how reports should come in, checks that it can reach your mailbox, and sets up everything else, your account included.</p>
+<p>It asks for your domain and how reports come in, checks your mailbox, and sets up the rest, your account included.</p>
 <p class="small">Prefer to read before you run? The script is <a href="https://github.com/dmarcoapp/dmarcoapp/blob/main/install.sh">install.sh</a>, and <a href="https://github.com/dmarcoapp/dmarcoapp#manual-install">the README</a> has the manual route.</p>
 </section>
 
@@ -92,7 +92,8 @@
 </div>
 <div id="tunnel" class="box">
 <p class="title">Running it at home, behind a Cloudflare Tunnel?</p>
-<p>That works too, and so does any other proxy that already handles HTTPS. You then need no A record and no open ports. <a href="https://github.com/dmarcoapp/dmarcoapp#behind-a-proxy-or-a-tunnel">The README shows the setup.</a></p>
+<p>That works, and so does any proxy that handles HTTPS. You then need no A record and no open ports.
+ <a href="https://github.com/dmarcoapp/dmarcoapp#behind-a-proxy-or-a-tunnel">The README shows the setup.</a></p>
 </div>
 </section>
 
@@ -102,23 +103,23 @@
 <pre class="code">_dmarc.example.com.  TXT  "v=DMARC1; p=none; rua=mailto:dmarc@example.com"</pre>
 <div class="box warm">
 <p class="title">Watching a domain the mailbox is not on?</p>
-<p>With reports going to <code>dmarc@example.com</code>, watching <code>example.net</code> needs this record on <code>example.com</code>. Without it, every large provider quietly stops sending reports for <code>example.net</code>.</p>
+<p>With reports going to <code>dmarc@example.com</code>, watching <code>example.net</code> needs this record on <code>example.com</code>. Without it, the large providers send no reports for <code>example.net</code>.</p>
 <pre class="code">example.net._report._dmarc.example.com.  TXT  "v=DMARC1"</pre>
-<p>Add one such record for each domain. Or cover every domain at once with a wildcard:</p>
+<p>Add one per domain, or a wildcard for all of them:</p>
 <pre class="code">*._report._dmarc.example.com.  TXT  "v=DMARC1"</pre>
-<p class="note">The wildcard also lets strangers aim their reports at your mailbox. That costs a little wasted processing and nothing else.</p>
+<p class="note">The wildcard also lets strangers send reports to your mailbox, which only costs some processing.</p>
 </div>
 <p>Providers send reports once every 24 hours, so the first numbers appear a day or two after the record goes live.</p>
 </section>
 
 <section id="settings">
 <h2>5. Platform settings</h2>
-<p>Everything else, such as outgoing email, report retention, and more mailboxes, is set in the dashboard, in Platform settings.</p>
+<p>Everything else, such as outgoing email, retention, and more mailboxes, is on the dashboard's Platform page.</p>
 </section>
 
 <section id="upgrade" class="upgrade">
 <h2>Upgrading</h2>
-<p>Run the same installer from GitHub inside your install directory, in upgrade mode. It always uses the latest version and reuses the settings your install already has, so it asks only when a release needs something new.</p>
+<p>Run the installer in upgrade mode, in your install directory. It reuses your settings and asks only when a release needs something new.</p>
 <div class="code-wrap">
 <pre class="code" id="upgrade-command">cd dmarco
 DMARCO_UPGRADE=1 bash -c "$(curl -fsSL https://raw.githubusercontent.com/dmarcoapp/dmarcoapp/main/install.sh)"</pre>
@@ -128,7 +129,9 @@ DMARCO_UPGRADE=1 bash -c "$(curl -fsSL https://raw.githubusercontent.com/dmarcoa
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f08a3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto; margin-top: 2px"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
 <div>
 <p class="title">Upgrade one release at a time</p>
-<p>There is no stable 1.0 yet, so any release can bring breaking changes. The upgrade tries to handle them for you, but carrying an install across several releases at once is best effort. Go through them in order, 0.7 to 0.8 to 0.9, and do not skip one: the easiest way is to upgrade soon after each release comes out. This gets a firmer plan for 1.0.</p>
+<p>There is no stable 1.0 yet, so any release can bring breaking changes. The upgrade tries to handle them for you, but carrying an install across several releases at once is best effort. Go through them in order, 0.7 to 0.8 to 0.9, and do not skip one: the easiest way is to upgrade soon after each release comes out.</p>
+
+
 </div>
 </div>
 </section>
@@ -143,7 +146,7 @@ DMARCO_UPGRADE=1 bash -c "$(curl -fsSL https://raw.githubusercontent.com/dmarcoa
 <span class="motto">Self-hosted DMARC report aggregation</span>
 </a>
 <div class="footer-help">
-<span>Stuck? <a href="https://github.com/dmarcoapp/dmarcoapp/issues/new/choose">Open an issue</a>, whichever part it comes from.</span>
+<span>Stuck? <a href="https://github.com/dmarcoapp/dmarcoapp/issues/new/choose">Open an issue</a>.</span>
 <ul class="footer-links" aria-label="Project documents">
 <li><a href="https://github.com/dmarcoapp/dmarcoapp/blob/main/README.md">README</a></li>
 <li><a href="https://github.com/dmarcoapp/dmarcoapp/blob/main/CONTRIBUTING.md">Contributing</a></li>
